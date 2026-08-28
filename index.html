@@ -1,261 +1,123 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eidi Please 🌙💸</title>
+    <title>Happy Birthday 🎂</title>
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: "Poppins", Arial, sans-serif;
         }
 
         body {
             min-height: 100vh;
-            overflow: hidden;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #071952, #0B666A, #35A29F);
-            color: white;
-            position: relative;
-        }
-
-        /* Stars */
-        .stars {
-            position: absolute;
-            width: 100%;
-            height: 100%;
+            font-family: Arial, sans-serif;
             overflow: hidden;
         }
 
-        .star {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: white;
-            border-radius: 50%;
-            animation: twinkle 2s infinite alternate;
-        }
-
-        @keyframes twinkle {
-            from {
-                opacity: 0.2;
-                transform: scale(0.7);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1.3);
-            }
-        }
-
-        /* Moon */
-        .moon {
-            position: absolute;
-            top: 50px;
-            right: 80px;
-            width: 100px;
-            height: 100px;
-            background: #fff4b8;
-            border-radius: 50%;
-            box-shadow: 0 0 35px #fff4b8;
-        }
-
-        .moon::after {
-            content: "";
-            position: absolute;
-            top: -12px;
-            left: 28px;
-            width: 100px;
-            height: 100px;
-            background: #071952;
-            border-radius: 50%;
-        }
-
-        /* Lanterns */
-        .lantern {
-            position: absolute;
-            font-size: 45px;
-            animation: swing 3s ease-in-out infinite;
-        }
-
-        .lantern1 {
-            left: 8%;
-            top: 15%;
-        }
-
-        .lantern2 {
-            right: 10%;
-            bottom: 15%;
-            animation-delay: 1s;
-        }
-
-        @keyframes swing {
-            0%, 100% {
-                transform: rotate(-8deg);
-            }
-
-            50% {
-                transform: rotate(8deg);
-            }
-        }
-
-        /* Main card */
-        .card {
-            width: 90%;
-            max-width: 550px;
-            padding: 45px 30px;
-            text-align: center;
-            background: rgba(255, 255, 255, 0.13);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+        .birthday-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px 40px;
             border-radius: 25px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-            z-index: 10;
-        }
-
-        .emoji {
-            font-size: 55px;
-            margin-bottom: 10px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            animation: pop 1s ease;
         }
 
         h1 {
-            font-size: 38px;
+            color: #ff4f81;
+            font-size: 45px;
             margin-bottom: 15px;
         }
 
-        .subtitle {
+        h2 {
+            color: #555;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #666;
             font-size: 18px;
-            line-height: 1.7;
-            margin-bottom: 25px;
+            line-height: 1.6;
         }
 
-        .highlight {
-            color: #ffe66d;
-            font-weight: bold;
-            font-size: 22px;
-        }
-
-        /* Buttons */
-        .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
+        .cake {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: bounce 1.5s infinite;
         }
 
         button {
+            margin-top: 25px;
+            padding: 12px 25px;
             border: none;
-            padding: 14px 25px;
             border-radius: 30px;
-            font-size: 16px;
-            font-weight: bold;
+            background: #ff4f81;
+            color: white;
+            font-size: 17px;
             cursor: pointer;
             transition: 0.3s;
         }
 
-        #eidiBtn {
-            background: #ffe66d;
-            color: #333;
-            box-shadow: 0 5px 15px rgba(255, 230, 109, 0.4);
-        }
-
-        #eidiBtn:hover {
-            transform: scale(1.08);
-        }
-
-        #noBtn {
-            background: #ff6b81;
-            color: white;
-            position: relative;
+        button:hover {
+            background: #e83e70;
+            transform: scale(1.05);
         }
 
         #message {
-            min-height: 35px;
-            margin-top: 25px;
-            font-size: 17px;
-            font-weight: bold;
-            color: #ffe66d;
-        }
-
-        /* Success screen */
-        #success {
             display: none;
+            margin-top: 20px;
+            color: #ff4f81;
+            font-weight: bold;
         }
 
-        #success h1 {
-            color: #ffe66d;
+        .balloon {
+            position: absolute;
+            font-size: 45px;
+            animation: float 5s infinite ease-in-out;
         }
 
-        .money {
-            font-size: 60px;
-            animation: bounce 1s infinite alternate;
+        .b1 { left: 5%; top: 15%; }
+        .b2 { right: 5%; top: 20%; }
+        .b3 { left: 10%; bottom: 10%; }
+        .b4 { right: 10%; bottom: 12%; }
+
+        @keyframes pop {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
         }
 
         @keyframes bounce {
-            from {
+            0%, 100% {
                 transform: translateY(0);
             }
-
-            to {
+            50% {
                 transform: translateY(-15px);
             }
         }
 
-        /* Floating money */
-        .floating {
-            position: fixed;
-            font-size: 30px;
-            animation: floatUp 3s linear forwards;
-            pointer-events: none;
-            z-index: 20;
-        }
-
-        @keyframes floatUp {
-            0% {
-                opacity: 1;
-                transform: translateY(0) rotate(0deg);
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
             }
-
-            100% {
-                opacity: 0;
-                transform: translateY(-100vh) rotate(360deg);
-            }
-        }
-
-        /* Mobile */
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 30px;
-            }
-
-            .subtitle {
-                font-size: 16px;
-            }
-
-            .moon {
-                width: 70px;
-                height: 70px;
-                right: 25px;
-                top: 25px;
-            }
-
-            .moon::after {
-                width: 70px;
-                height: 70px;
-                left: 20px;
-            }
-
-            .lantern {
-                font-size: 32px;
-            }
-
-            .card {
-                padding: 35px 20px;
+            50% {
+                transform: translateY(-25px);
             }
         }
     </style>
@@ -263,263 +125,40 @@
 
 <body>
 
-    <!-- Stars -->
-    <div class="stars" id="stars"></div>
+    <div class="balloon b1">🎈</div>
+    <div class="balloon b2">🎈</div>
+    <div class="balloon b3">🎈</div>
+    <div class="balloon b4">🎈</div>
 
-    <!-- Moon -->
-    <div class="moon"></div>
+    <div class="birthday-card">
 
-    <!-- Lanterns -->
-    <div class="lantern lantern1">🏮</div>
-    <div class="lantern lantern2">🏮</div>
+        <h1>🎉 Happy Birthday! 🎉</h1>
 
-    <!-- Main Card -->
-    <div class="card">
+        <h2>Dear Birthday Star 💖</h2>
 
-        <div id="mainContent">
+        <div class="cake">🎂</div>
 
-            <div class="emoji">🌙✨</div>
+        <p>
+            Wishing you a beautiful birthday filled with
+            happiness, laughter, love and wonderful memories! ✨
+        </p>
 
-            <h1>EID MUBARAK!</h1>
+        <button onclick="showMessage()">
+            🎁 Click for a Surprise
+        </button>
 
-            <p class="subtitle">
-                Eid Mubarak! 🥰<br>
-                Now that the greetings are done...
-                <br><br>
-
-                <span class="highlight">
-                    Where's my EIDI? 👀💸
-                </span>
-            </p>
-
-            <div class="buttons">
-
-                <button id="eidiBtn">
-                    💰 GIVE EIDI
-                </button>
-
-                <button id="noBtn">
-                    😶 NO EIDI
-                </button>
-
-            </div>
-
-            <div id="message">
-                Choose wisely... 👀
-            </div>
-
-        </div>
-
-
-        <!-- Success -->
-        <div id="success">
-
-            <div class="money">💸💰💸</div>
-
-            <h1>THANK YOU! 😭❤️</h1>
-
-            <p class="subtitle">
-                I knew you had a good heart! 🥹
-                <br><br>
-
-                Your generous contribution has officially
-                been accepted by the
-                <br>
-
-                <span class="highlight">
-                    Eidi Recovery Foundation™
-                </span>
-                😂
-            </p>
-
-            <p>
-                🌙 Eid Mubarak! ✨
-            </p>
-
+        <div id="message">
+            💕 May all your dreams come true! 💕
         </div>
 
     </div>
 
-
     <script>
-
-        /* =========================
-           CREATE STARS
-        ========================= */
-
-        const starsContainer = document.getElementById("stars");
-
-        for (let i = 0; i < 80; i++) {
-
-            const star = document.createElement("div");
-
-            star.classList.add("star");
-
-            star.style.left = Math.random() * 100 + "%";
-            star.style.top = Math.random() * 100 + "%";
-
-            star.style.animationDelay =
-                Math.random() * 2 + "s";
-
-            starsContainer.appendChild(star);
+        function showMessage() {
+            document.getElementById("message").style.display = "block";
         }
-
-
-        /* =========================
-           EIDI BUTTON
-        ========================= */
-
-        const eidiBtn =
-            document.getElementById("eidiBtn");
-
-        const noBtn =
-            document.getElementById("noBtn");
-
-        const message =
-            document.getElementById("message");
-
-        const mainContent =
-            document.getElementById("mainContent");
-
-        const success =
-            document.getElementById("success");
-
-
-        eidiBtn.addEventListener("click", function () {
-
-            mainContent.style.display = "none";
-
-            success.style.display = "block";
-
-            createMoney();
-
-        });
-
-
-        /* =========================
-           NO EIDI BUTTON
-        ========================= */
-
-        const funnyMessages = [
-
-            "Nice try 😭",
-
-            "Liar detected! 🚨",
-
-            "Eidi is mandatory today! 😤",
-
-            "Don't be shy... open bKash 👀",
-
-            "Your excuse has been rejected ❌",
-
-            "Try again, rich person 😂",
-
-            "I can do this all day 😌",
-
-            "NO EIDI is not an option 😭"
-
-        ];
-
-        let messageIndex = 0;
-
-
-        function moveButton() {
-
-            const maxX =
-                window.innerWidth - noBtn.offsetWidth - 20;
-
-            const maxY =
-                window.innerHeight - noBtn.offsetHeight - 20;
-
-            const randomX =
-                Math.random() * maxX;
-
-            const randomY =
-                Math.random() * maxY;
-
-            noBtn.style.position = "fixed";
-
-            noBtn.style.left = randomX + "px";
-
-            noBtn.style.top = randomY + "px";
-
-            message.innerText =
-                funnyMessages[messageIndex];
-
-            messageIndex++;
-
-            if (messageIndex >= funnyMessages.length) {
-                messageIndex = 0;
-            }
-        }
-
-
-        /* Desktop */
-        noBtn.addEventListener(
-            "mouseover",
-            moveButton
-        );
-
-
-        /* Mobile */
-        noBtn.addEventListener(
-            "touchstart",
-            function (event) {
-
-                event.preventDefault();
-
-                moveButton();
-
-            }
-        );
-
-
-        /* =========================
-           MONEY ANIMATION
-        ========================= */
-
-        function createMoney() {
-
-            const emojis = [
-                "💸",
-                "💰",
-                "🤑",
-                "💵",
-                "✨",
-                "🌙"
-            ];
-
-            for (let i = 0; i < 30; i++) {
-
-                const item =
-                    document.createElement("div");
-
-                item.classList.add("floating");
-
-                item.innerText =
-                    emojis[
-                        Math.floor(
-                            Math.random() * emojis.length
-                        )
-                    ];
-
-                item.style.left =
-                    Math.random() * 100 + "vw";
-
-                item.style.bottom = "-50px";
-
-                item.style.animationDuration =
-                    (2 + Math.random() * 3) + "s";
-
-                document.body.appendChild(item);
-
-                setTimeout(() => {
-                    item.remove();
-                }, 5000);
-            }
-        }
-
     </script>
 
 </body>
 </html>
+```
